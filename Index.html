@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZarStore Official | Minecraft Skin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan-primary: #00e5ff;
+            --cyan-dark: #00b8d4;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, var(--cyan-primary) 0%, var(--white) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* REGISTER PAGE */
+        #register-page {
+            display: flex; justify-content: center; align-items: center; height: 100vh; padding: 20px;
+        }
+
+        .card-auth {
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center;
+        }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; font-size: 14px; margin-bottom: 5px; font-weight: 600; }
+        .input-group input {
+            width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; outline: none;
+        }
+
+        .btn-main {
+            width: 100%; padding: 15px; background: var(--cyan-primary); border: none;
+            border-radius: 10px; color: white; font-weight: 700; cursor: pointer;
+        }
+
+        /* SHOP PAGE */
+        #shop-page { display: none; padding: 40px 20px; }
+        header { text-align: center; margin-bottom: 50px; }
+        
+        .container {
+            max-width: 1000px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+        }
+
+        .product-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;
+        }
+
+        .product-card:hover { transform: translateY(-10px); }
+
+        /* PENGGANTI FOTO (ICON BOX) */
+        .icon-box {
+            height: 200px; display: flex; align-items: center; justify-content: center;
+            font-size: 80px; font-weight: 700; color: white;
+        }
+        .bg-basic { background: #00acc1; }
+        .bg-pro { background: #fb8c00; }
+        .bg-sulit { background: #e53935; }
+
+        .product-info { padding: 25px; }
+        .price { display: block; font-size: 1.8rem; font-weight: 700; color: var(--cyan-dark); margin: 10px 0; }
+
+        .btn-buy {
+            display: block; text-decoration: none; background: var(--text-dark);
+            color: white; padding: 12px; border-radius: 10px; font-weight: 600; transition: 0.3s;
+        }
+        .btn-buy:hover { background: var(--cyan-primary); }
+    </style>
+</head>
+<body>
+
+    <section id="register-page">
+        <div class="card-auth">
+            <h2 style="color: var(--cyan-dark);">ZarStore Official</h2>
+            <p style="margin-bottom: 20px;">Halo Abidzar, silakan masuk!</p>
+            <form id="regForm">
+                <div class="input-group"><label>Nama</label><input type="text" id="nama" required></div>
+                <div class="input-group"><label>Kelas</label><input type="text" id="kelas" required></div>
+                <div class="input-group"><label>Umur</label><input type="number" id="umur" required></div>
+                <button type="submit" class="btn-main">Masuk Toko</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="shop-page">
+        <header>
+            <h1 id="welcome-msg" style="color: var(--cyan-dark);">ZarStore Official</h1>
+            <p>Marketplace Skin Minecraft Terpercaya</p>
+        </header>
+
+        <div class="container">
+            <div class="product-card">
+                <div class="icon-box bg-basic">B</div>
+                <div class="product-info">
+                    <h3>Basic Skin</h3>
+                    <span class="price">5K</span>
+                    <a href="https://wa.me/6289699364087?text=Bang%20mau%20order%20Basic%20Skin%205K" class="btn-buy" target="_blank">Beli Sekarang</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="icon-box bg-pro">P</div>
+                <div class="product-info">
+                    <h3>Pro Skin</h3>
+                    <span class="price">12K</span>
+                    <a href="https://wa.me/6289699364087?text=Bang%20mau%20order%20Skin%20Pro%2012K" class="btn-buy" target="_blank">Beli Sekarang</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="icon-box bg-sulit">S</div>
+                <div class="product-info">
+                    <h3>Sulit Skin</h3>
+                    <span class="price">20K</span>
+                    <a href="https://wa.me/6289699364087?text=Bang%20mau%20order%20Skin%20Sulit%2020K" class="btn-buy" target="_blank">Beli Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            document.getElementById('register-page').style.display = 'none';
+            document.getElementById('shop-page').style.display = 'block';
+            document.getElementById('welcome-msg').innerText = "Halo, " + nama + "!";
+        });
+    </script>
+</body>
+</html>
